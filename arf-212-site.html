@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARF – 212e Bataillon d’attaque</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Barlow:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E4E8EA; --surface:#F3F5F6; --ink:#1F252A; --muted:#566069;
+  --orange:#D9650F; --on-orange:#1A1208; --line:#B9C1C6; --nav:#E4E8EA;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#171C20; --surface:#20272C; --ink:#E6EAEC; --muted:#9AA5AD;
+    --orange:#F08127; --line:#37424A; --nav:#171C20; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#171C20; --surface:#20272C; --ink:#E6EAEC; --muted:#9AA5AD;
+  --orange:#F08127; --line:#37424A; --nav:#171C20; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4rem);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Barlow",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nav);z-index:10}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--nav);border-bottom:2px solid var(--orange)}
+.nav .wrap{display:flex;align-items:center;gap:1.25rem;overflow-x:auto;white-space:nowrap}
+.nav b{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;font-size:1.25rem;padding:.7rem 0;margin-right:auto}
+.nav a{text-decoration:none;font-weight:600;padding:.8rem 0}
+.nav a:hover{color:var(--orange)}
+
+.hero{padding:3.5rem 0;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;gap:2.5rem;align-items:center;grid-template-columns:1fr}
+@media(min-width:760px){.hero .wrap{grid-template-columns:1.4fr 1fr}}
+h1{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;font-size:clamp(3.2rem,11vw,7rem);line-height:.92;margin:0}
+h1 span{display:block;font-size:.3em;line-height:1.25;margin-top:1rem;color:var(--muted)}
+.band{height:1rem;margin:1.75rem 0;background:var(--orange);max-width:26rem;position:relative}
+.band::after{content:"";position:absolute;right:-1.3rem;top:0;width:.5rem;height:100%;background:var(--orange)}
+.lead{max-width:36rem;font-size:1.15rem}
+.helmet{width:min(100%,19rem);justify-self:center;filter:drop-shadow(0 .6rem 0 rgba(0,0,0,.12))}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{display:inline-block;padding:.75rem 1.3rem;font:600 1rem "Barlow",sans-serif;text-decoration:none;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.btn.main{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}
+.btn:hover{transform:translateY(-2px)}
+
+section{padding:3.5rem 0;border-bottom:1px solid var(--line)}
+h2{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;font-size:clamp(1.8rem,5vw,2.6rem);margin:0 0 1rem;line-height:1.1}
+h3{font-size:1.15rem;margin:0 0 .3rem}
+p{margin:0 0 1rem;max-width:42rem}
+
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem;margin-top:1.5rem}
+.role{background:var(--surface);padding:1.25rem;border-left:6px solid var(--orange)}
+.role svg{width:3rem;height:3rem;color:var(--orange);margin-bottom:.5rem}
+.role p{margin:0;color:var(--muted)}
+
+.scroll{overflow-x:auto;margin-top:1rem}
+table{border-collapse:collapse;width:100%;min-width:30rem;background:var(--surface)}
+th,td{text-align:left;padding:.75rem 1rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--ink);color:var(--bg)}
+
+.tools{display:flex;gap:.6rem;margin:1rem 0 1.25rem}
+.tools .btn{padding:.45rem 1rem;font-size:.95rem}
+#rules{counter-reset:ch}
+details{background:var(--surface);border:1px solid var(--line);margin-bottom:.6rem;counter-increment:ch;counter-reset:a}
+summary{cursor:pointer;padding:1rem 1.25rem;font-weight:600;list-style:none;display:flex;gap:1rem;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"Ch. " counter(ch);color:var(--orange);font-family:"Saira Stencil One",sans-serif;font-weight:400;min-width:3.6rem}
+summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--orange)}
+details[open] summary::after{content:"–"}
+details[open]{border-left:6px solid var(--orange)}
+ol.art{list-style:none;margin:0;padding:0 1.25rem 1rem}
+ol.art li{counter-increment:a;display:flex;gap:.9rem;padding:.45rem 0;border-top:1px solid var(--line)}
+ol.art li::before{content:"Art. " counter(ch) "." counter(a);flex:none;min-width:4.4rem;font-weight:600;color:var(--muted)}
+
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:1.25rem 0 0;max-width:42rem}
+ol.steps li{counter-increment:s;display:flex;gap:1rem;margin-bottom:1rem}
+ol.steps li::before{content:counter(s);flex:none;width:2.2rem;height:2.2rem;display:grid;place-items:center;background:var(--orange);color:var(--on-orange);font-family:"Saira Stencil One",sans-serif}
+ol.steps p{margin:0}
+.medals{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1rem}
+.med{display:flex;gap:1rem;align-items:center;background:var(--surface);border-left:6px solid var(--orange);padding:1rem 1.25rem 1rem 1rem}
+.med .badge{flex:none;width:3.6rem;height:3.6rem;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-family:"Saira Stencil One",Impact,sans-serif;font-size:1.6rem;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.med.gold .badge{background:var(--orange);color:var(--on-orange)}
+.med h3{margin:0 0 .25rem;font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;font-size:1.15rem;letter-spacing:.02em}
+.med p{margin:0;max-width:none;font-size:1rem;color:var(--muted)}
+.med.gold{border-left-color:var(--ink)}
+footer{padding:2.5rem 0 3rem;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;gap:1rem;align-items:center}
+footer svg{width:3rem;flex:none}
+footer p{margin:0;max-width:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+#joinDlg{border:0;padding:0;max-width:min(92vw,48rem);background:var(--surface);overflow:auto;color:var(--ink)}
+#joinDlg::backdrop{background:rgba(0,0,0,.75)}
+#joinDlg img{display:block;max-width:100%;max-height:88vh;height:auto}
+#joinDlg .close{position:absolute;top:.6rem;right:.6rem;width:2.4rem;height:2.4rem;border:0;background:var(--orange);color:var(--on-orange);font-size:1.2rem;font-weight:600;cursor:pointer}
+#joinDlg .join-text{padding:1.25rem 1.5rem 1.75rem;text-align:center;font-family:"Rajdhani",sans-serif;font-size:1.3rem;font-weight:600;line-height:1.5;letter-spacing:.02em}
+#joinDlg .join-text p{margin:0 auto .8rem;max-width:34rem}
+#joinDlg .join-text ul{list-style:none;padding:0;margin:0 0 .8rem}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  
+  <b>ARF 212e</b>
+  <a href="#role">Rôle</a><a href="#hierarchie">Hiérarchie</a><a href="#reglement">Règlement</a><a href="#rejoindre">Rejoindre</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+
+<svg class="helmet" viewBox="0 0 320 320" role="img" aria-label="Emblème de l’ARF : radar avec balayage orange et plaque ARF">
+  <circle cx="160" cy="160" r="140" stroke-width="6" style="fill:var(--surface);stroke:var(--ink)"/>
+  <circle cx="160" cy="160" r="110" fill="none" stroke-width="2" style="stroke:var(--line)"/>
+  <circle cx="160" cy="160" r="75" fill="none" stroke-width="2" style="stroke:var(--line)"/>
+  <circle cx="160" cy="160" r="40" fill="none" stroke-width="2" style="stroke:var(--line)"/>
+  <path d="M160 20V300M20 160H300" fill="none" stroke-width="2" style="stroke:var(--line)"/>
+  <path d="M160 160L160 50A110 110 0 0 1 255.3 105Z" fill-opacity=".9" style="fill:var(--orange)"/>
+  <circle cx="215" cy="122" r="5" style="fill:var(--ink)"/>
+  <circle cx="112" cy="116" r="4" style="fill:var(--ink)"/>
+  <circle cx="118" cy="188" r="4" style="fill:var(--ink)"/>
+  <rect x="50" y="205" width="220" height="60" style="fill:var(--ink)"/>
+  <text x="160" y="252" text-anchor="middle" font-size="46" letter-spacing="4" style="font-family:'Saira Stencil One',Impact,sans-serif;fill:var(--bg)">ARF</text>
+  <rect x="50" y="265" width="220" height="10" style="fill:var(--orange)"/>
+</svg>
+    <h1>ARF 212e<span>Advanced Recon Force · 212e Bataillon d'attaque</span></h1>
+    <div class="band" aria-hidden="true"></div>
+    <p class="lead">Nous sommes la section de reconnaissance avancée du 212e sur le serveur Cosmos Clone Wars RP, orienté serious RP. Nous passons devant, nous observons, et nous informons.</p>
+    <div class="btns">
+      <a class="btn main" href="#reglement">Lire le règlement</a>
+     <button class="btn" type="button" id="openJoin">Rejoindre l’unité</button>
+    </div>
+  </div>
+
+  <svg class="helmet" viewBox="0 0 320 320" role="img" aria-label="Vue de reconnaissance à travers un viseur : soleil orange sur des crêtes, plaque ARF">
+  <defs><clipPath id="viseur"><circle cx="160" cy="160" r="136"/></clipPath></defs>
+  <g clip-path="url(#viseur)">
+    <rect width="320" height="320" style="fill:var(--surface)"/>
+    <circle cx="205" cy="152" r="62" fill-opacity=".22" style="fill:var(--orange)"/>ormons.
+    <path d="M0 190L50 168L95 185L150 160L210 188L260 170L320 192V320H0Z" fill-opacity=".3" style="fill:var(--ink)"/>
+    <path d="M0 215L60 198L120 212L190 192L250 210L320 200V320H0Z" fill-opacity=".55" style="fill:var(--ink)"/>
+    <path d="M0 245L70 232L140 244L220 228L320 246V320H0Z" style="fill:var(--ink)"/>
+    <path d="M24 160H296M160 24V150M70 154v12M100 154v12M130 154v12M190 154v12M220 154v12M250 154v12" fill="none" stroke-width="1.5" style="stroke:var(--ink)"/>
+    <circle cx="160" cy="160" r="6" fill="none" stroke-width="1.5" style="stroke:var(--ink)"/>
+  </g>
+  <circle cx="160" cy="160" r="136" fill="none" stroke-width="6" style="stroke:var(--ink)"/>
+  <rect x="50" y="232" width="220" height="56" style="fill:var(--orange)"/>
+  <text x="160" y="276" text-anchor="middle" font-size="44" letter-spacing="4" style="font-family:'Saira Stencil One',Impact,sans-serif;fill:var(--on-orange)">ARF</text>
+</svg>
+ 
+    <path d="M38 112C38 52 76 20 100 20s62 32 62 92v38c0 26-24 46-62 52-38-6-62-26-62-52z" fill="#EEF1F2" stroke="#1F252A" stroke-width="5"/>
+    <rect x="89" y="21" width="22" height="74" fill="#D9650F"/>
+    <path d="M60 104h80v22h-26v42H86v-42H60z" fill="#1F252A"/>
+    <rect x="46" y="128" width="12" height="30" fill="#D9650F"/>
+    <rect x="142" y="128" width="12" height="30" fill="#D9650F"/>
+    <path d="M76 190h48" stroke="#1F252A" stroke-width="5"/>
+  </svg>
+</div></header>
+
+<main>
+<section id="role"><div class="wrap">
+  <h2>À quoi sert l’ARF ?</h2>
+  <p>L’ARF est une unité de reconnaissance et d'élite du 212e. Avant chaque assaut, nos troopers repèrent les positions ennemies, sécurisent les accès et transmettent des informations fiables au commandement. Un bon rapport de reconnaissance sauve plus de frères qu’un tir bien placé.</p>
+  <div class="roles">
+    <div class="role">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 24s8-13 21-13 21 13 21 13-8 13-21 13S3 24 3 24z"/><circle cx="24" cy="24" r="6"/></svg>
+      <h3>Reconnaissance</h3><p>Éclairer la zone, identifier les menaces et rapporter clairement ce qui a été vu.</p>
+    </div>
+    <div class="role">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 42c8-2 8-12 16-14s6-12 14-14M32 8h8v8"/><circle cx="8" cy="40" r="2"/></svg>
+      <h3>Infiltration</h3><p>Progresser discrètement, atteindre les points clés et ouvrir la voie au reste du bataillon.</p>
+    </div>
+    <div class="role">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M24 4 8 10v12c0 11 7 18 16 22 9-4 16-11 16-22V10z"/><path d="M17 24l5 5 9-10"/></svg>
+      <h3>Soutien</h3><p>Appuyer nos frères d'armes et les soutenirs : marquage de cibles, couverture et repli coordonné.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="hierarchie"><div class="wrap">
+  <h2>Hiérarchie</h2>
+  <p>Chaque grade correspond à un niveau de responsabilité. Les ordres passent par la chaîne de commandement.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Grade</th><th>Rôle</th></tr></thead>
+    <tbody>
+<tr><td>Leader de spé</td><td>Dirige l’ARF, répond au commandement du 212e et valide les recrutements.</td></tr>
+<tr><td>Maître Éclaireur</td><td>Second du leader. Planifie les missions et gère les relations avec les autres unités.</td></tr>
+<tr><td>Sentinelle d’élite</td><td>Mène les missions, encadre les sections et rédige les rapports.</td></tr>
+<tr><td>Chef de pointe</td><td>Dirige une escouade sur le terrain et forme les recrues.</td></tr>
+<tr><td>Éclaireur</td><td>Membre confirmé : exécute les missions de reconnaissance.</td></tr>
+<tr><td>Cadet</td><td>En formation : suit les ordres et apprend les procédures.</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+
+<section id="medailles"><div class="wrap">
+  <h2>Médailles de l’ARF</h2>
+  <p>Les médailles récompensent les actes marquants des membres de l’unité. N’importe quel gradé peut proposer un membre, et le Leader de spé les décerne.</p>
+  <ul class="medals">
+    <li class="med gold"><span class="badge" aria-hidden="true">O</span><div><h3>Ordre du sniper d'élite.</h3><p>Plus haute distinction : acte de bravoure ou service exceptionnel pour le 212e. Décernée par le Leader de spé uniquement.</p></div></li>
+    <li class="med"><span class="badge" aria-hidden="true">É</span><div><h3>Étoile du scout</h3><p>Participer à 10 missions avec la spé.</p></div></li>
+    <li class="med"><span class="badge" aria-hidden="true">C</span><div><h3>Cœur de frère</h3><p>Ramener plusieurs camarades blessé sous le feu ennemi.</p></div></li>
+    <li class="med"><span class="badge" aria-hidden="true">A</span><div><h3>Fidèle de l’ARF</h3><p>Trois mois d’activité régulière dans l’unité.</p></div></li>
+    <li class="med"><span class="badge" aria-hidden="true">M</span><div><h3>Maître formateur</h3><p>Former plusieurs recrues jusqu’à leur validation.</p></div></li>
+  </ul>
+</div></section>
+
+
+
+<section id="reglement"><div class="wrap">
+  <h2>Règlement de l’ARF</h2>
+  <p>Rejoindre l’ARF vaut acceptation de l’ensemble de ces articles. Les durées et seuils indiqués peuvent être ajustés par le corps officier.</p>
+  <div class="tools">
+    <button class="btn" type="button" id="openAll">Tout ouvrir</button>
+    <button class="btn" type="button" id="closeAll">Tout fermer</button>
+  </div>
+  <div id="rules">
+    <details open><summary>Dispositions générales</summary><ol class="art">
+      <li>Le règlement du serveur prime sur celui de l’unité en cas de conflit.</li>
+      <li>Ignorer le règlement n’excuse aucune faute : chaque membre doit le lire.</li>
+      <li>Un micro fonctionnel et le Discord de l’unité sont obligatoires, avec ton nom RP en pseudo.</li>
+      <li>Le respect est dû à tous : aucune insulte, discrimination ni harcèlement, en jeu.</li>
+      <li>Une seule identité ARF par joueur. Les doubles comptes dans l’unité sont interdits.</li>
+      <li>Les changements du règlement sont annoncés sur Discord et s’appliquent dès leur publication.</li>
+    </ol></details>
+
+    <details><summary>Hiérarchie et ordres</summary><ol class="art">
+      <li>Les ordres suivent le corp officier et les grades donné dans le spé. On ne contourne pas son supérieur direct.</li>
+      <li>Un ordre RP s’exécute immédiatement. Tout désaccord se règle après la mission, en privé.</li>
+      <li>Aucun ordre ne peut obliger à enfreindre le règlement du serveur.</li>
+      <li>Les gradés répondent des actes de leur escouade. L’abus d’autorité est une faute grave.</li>
+    </ol></details>
+
+    <details><summary>Serious RP</summary><ol class="art">
+      <li>Reste en RP en permanence, en vocal comme à l’écrit. Le hors-RP (HRP) reste rare. Au début de mission pendant la préparation ou dans les quartiers quand il y'a pas de débrifing.</li>
+      <li>FearRP : ton personnage tient à sa vie. Face à une menace, il réagit comme un soldat réaliste, pas comme un héros invincible.</li>
+      <li>Pas de métagaming : n’utilise jamais d’informations que ton personnage ne peut pas connaître (Discord, stream, vue d’un autre joueur).</li>
+      <li>Pas de powergaming ni de FailRP : aucune action impossible ou irréaliste dans l’univers Clone Wars.</li>
+      <li>Pas de RDM : on ne tire pas sans raison RP valable, sans ordre ou sans situation qui le justifie.</li>
+    
+    
+    </ol></details>
+
+    <details><summary>Conduite en mission</summary><ol class="art">
+      <li>Le briefing est recommandé. Soyez équipé et micro ig vérifié.</li>
+      <li>L’ARF observe d’abord, engage en dernier recours. Aucun combat n’est déclenché sans ordre du cmd de flotte, sauf légitime défense.</li>
+      <li>Reste en formation et garde toujours un équipier en vue. Sauf si le cmd de mission vous donnes l'ordre de partir.  </li>
+      <li>Transmets sans délai tes observations : position, effectif, armement, direction.</li>
+      <li>À la fin de la mission, le chef d’escouade fait le débriefing puis remet un rapport écrit. </li>
+    </ol></details>
+
+    <details><summary>Tenue et équipement</summary><ol class="art">
+      <li>Seuls les modèles d’armure validés par un officier sont autorisés, aux couleurs du 212e.</li>
+      <li>Ton nom RP suit le format en vigueur : spe, grade, matricule, nom.</li>
+      <li>L’équipement ARF est attribué selon la spécialisation.</li>
+      <li>La tenue complète est obligatoire pendant les missions et les événements officiels.</li>
+    </ol></details>
+
+    <details><summary>Présence et activité</summary><ol class="art">
+      <li>Chaque membre participe à une mission par semaine avec un rapport pour éviter de prendre des sanctions.</li>
+      <li>14 jours d’inactivité sans prévenir entraînent un avertissement. À 30 jours, le membre est retiré de l’unité. Sauf le cas d'absence justifiée.</li>
+
+    </ol></details>
+
+    <details><summary>Formation et promotions</summary><ol class="art">
+      <li>La période de recrue dure au moins 7 jours et se termine par une validation d’un sous-officier mininium SGT </li>
+      <li>Les promotions dépendent de l’activité, du comportement, du niveau RP et de l’ancienneté. L’état-major décide.</li>
+      <li>Demander plusieurs fois une promotion est un motif de refus.</li>
+    </ol></details>
+
+    <details><summary>Sanctions et contestation</summary><ol class="art">
+      <li>Échelle des sanctions : rappel oral, avertissement, rétrogradation, suspension de 7 jours, renvoi.</li>
+      <li>Trois avertissements actifs entraînent le renvoi. Un avertissement expire après 30 jours sans nouvelle faute.</li>
+      <li>Une faute grave (triche, abus d’autorité, fuite d’informations) peut entraîner un renvoi immédiat.</li>
+      <li>Toute sanction est motivée et consignée par écrit.</li>
+      <li>Une contestation s’adresse par écrit à un officier non impliqué, sous 3 jours. La décision du commandant est finale.</li>
+      <li>Aucun débat sur une sanction ne se tient en public sur le Discord. Pour des explications, contacter le leader du spé.</li>
+    </ol></details>
+  </div>
+</div></section>
+
+<section id="rejoindre"><div class="wrap">
+  <h2>Rejoindre l’ARF</h2>
+  <p>Le recrutement est ouvert aux joueurs motivés, respectueux et prêts à s’investir dans la durée.</p>
+  <ol class="steps">
+    <li><div><h3>Lis le règlement</h3><p>Assure-toi de l’accepter en entier avant de postuler.</p></div></li>
+    <li><div><h3>Les conditions</h3><p>Envoie un message sur la radio RP et être mininium caporal.</p></div></li>
+    <li><div><h3>Passe l’entretien</h3><p>Un recruteur  vérifie ton niveau de roleplay et tes compétences.</p></div></li>
+  </ol>
+</div></section>
+</main>
+
+<div>
+  <p>Site réalisé par <strong>Nautilus</strong>, matricule 0423.</p>
+</div>
+
+<dialog id="joinDlg">
+  <form method="dialog"><button class="close" aria-label="Fermer">✕</button></form>
+  <img src="C:\Users\Administrateur\Desktop\Site ARF 212e clone wars RP\212th_Recrute.gif" alt="Rejoindre l’ARF">
+  <div class="join-text"><p>Méfiez vous de l'eau qui dort </p></div>
+</dialog>
+
+<script>
+(function(){
+  var ds=document.querySelectorAll('#rules details');
+  document.getElementById('openAll').addEventListener('click',function(){ds.forEach(function(d){d.open=true;});});
+  document.getElementById('closeAll').addEventListener('click',function(){ds.forEach(function(d){d.open=false;});});
+  var dlg=document.getElementById('joinDlg');
+document.getElementById('openJoin').addEventListener('click',function(){dlg.showModal();});
+dlg.addEventListener('click',function(e){if(e.target===dlg){dlg.close();}});
+})();
+</script>
+</body>
+</html>
